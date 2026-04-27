@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kyzen: Intelligent Wellness Web App
 
-## Getting Started
+Kyzen is a premium, AI-powered health and wellness platform designed for "Intelligent Wellness." This Next.js application provides a fully integrated ecosystem for meal tracking, nutritional analysis, recipe generation, and habit optimization.
 
-First, run the development server:
+## 🌟 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **AI-Driven Meal Logging**: Just describe what you ate, and Gemini AI parses the calories and macros automatically.
+- **Healthy Meal Swaps**: Find nutrient-dense alternatives to your favorite indulgent meals.
+- **Pantry Recipe Concierge**: Generate chef-quality recipes based on the ingredients you already have.
+- **Mission Control Dashboard**: A premium hub for real-time health telemetry and AI insights.
+- **Personalized Onboarding**: A deep-dive setup that syncs your health profile to Firestore.
+- **Habit Scoring & Progress**: Holistic wellness monitoring with data visualization using Recharts.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Frontend**: Next.js 16 (App Router), TypeScript, Tailwind CSS v4.
+- **UI Components**: shadcn/ui, Lucide React, Framer Motion.
+- **Backend/Infrastructure**: Firebase (Auth, Firestore, Storage, Analytics).
+- **AI**: Google Gemini 1.5 (Pro/Flash) for nutritional analysis and recipe generation.
+- **Data Integrity**: Strict shared TypeScript types and Zod schemas across the entire stack.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🚀 Getting Started
 
-## Learn More
+### Prerequisites
 
-To learn more about Next.js, take a look at the following resources:
+- Node.js 18+ 
+- Firebase Account
+- Google AI (Gemini) API Key
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Installation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1.  **Clone and Install**:
+    ```bash
+    npm install
+    ```
 
-## Deploy on Vercel
+2.  **Environment Variables**:
+    Create a `.env.local` file in the root and add your credentials (refer to the documentation for keys).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3.  **Run Locally**:
+    ```bash
+    npm run dev
+    ```
+    Open [http://localhost:3000](http://localhost:3000) to view the app.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📁 Project Structure
+
+- `src/app`: Next.js App Router (pages and layouts).
+- `src/components`: Reusable UI components (shadcn and custom).
+- `src/lib/firebase`: Firebase configuration and client/admin SDK wrappers.
+- `src/lib/ai`: Gemini AI integration logic.
+- `src/lib/shared`: Shared Zod schemas and TypeScript types.
+- `src/context`: Auth and State management providers.
+
+---
+*Kyzen — Tailored Wellness for the Modern Era.*

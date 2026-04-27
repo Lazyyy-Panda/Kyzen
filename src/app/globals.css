@@ -1,26 +1,107 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* Kyzen Radii */
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-md: 0.75rem;
+  --radius-sm: 0.5rem;
+
+  /* Kyzen Colors */
+  --color-background: #f9f9f8;
+  --color-foreground: #191c1c;
+
+  --color-primary: #006d37;
+  --color-primary-foreground: #ffffff;
+  --color-primary-container: #2ecc71;
+  --color-on-primary-container: #005027;
+
+  --color-secondary: #7d562d;
+  --color-secondary-foreground: #ffffff;
+  --color-secondary-container: #ffca98;
+
+  --color-tertiary: #9f402d;
+  --color-tertiary-foreground: #ffffff;
+  --color-tertiary-container: #ff9781;
+
+  --color-muted: #edeeed;
+  --color-muted-foreground: #3d4a3e;
+
+  --color-accent: #f3f4f3;
+  --color-accent-foreground: #191c1c;
+
+  --color-destructive: #ba1a1a;
+  --color-destructive-foreground: #ffffff;
+
+  --color-border: #bbcbbb;
+  --color-input: #f1f1f1;
+  --color-ring: #006d37;
+
+  --color-surface-dim: #d9dad9;
+  --color-surface-bright: #f9f9f8;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::placeholder {
+    border-color: var(--color-border);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+  }
+}
+
+/* Premium Kyzen Shadows */
+.kyzen-shadow-sm {
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.kyzen-shadow-md {
+  box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.kyzen-shadow-lg {
+  box-shadow: 0px 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* Kyzen Components Styling */
+.kyzen-card {
+  @apply bg-white rounded-xl kyzen-shadow-sm border border-transparent transition-all duration-300 hover:kyzen-shadow-md;
+}
+
+.kyzen-glass {
+  @apply bg-white/70 backdrop-blur-xl border border-white/20;
+}
+
+.kyzen-input {
+  @apply bg-[#f1f1f1] border-none rounded-lg px-4 py-3 focus:ring-1 focus:ring-primary transition-all outline-none;
+}
+
+.kyzen-button-primary {
+  @apply bg-primary text-white rounded-lg px-6 py-3 font-semibold hover:opacity-90 transition-all active:scale-95;
+}
+
+.kyzen-button-secondary {
+  @apply border border-secondary text-secondary rounded-lg px-6 py-3 font-semibold hover:bg-secondary/5 transition-all;
+}
+
+.wellness-gradient {
+  background: linear-gradient(135deg, #006d37 0%, #2ecc71 100%);
+}
+
+.wellness-gradient-soft {
+  background: linear-gradient(135deg, rgba(0, 109, 55, 0.05) 0%, rgba(46, 204, 113, 0.05) 100%);
 }
